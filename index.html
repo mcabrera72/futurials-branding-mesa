@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futurials — Mesa de Trabajo: 4 Referentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #21449e;
+    --orange: #f08000;
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border-md: rgba(0,0,0,0.14);
+    --text: #1a1a18;
+    --muted: #6b6b65;
+    --faint: #9b9b94;
+    --green: #1D9E75;
+    --red: #D85A30;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Instrument Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { font-size: 15px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ───────────────────────────────────────── */
+  header {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border-md);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange);
+  }
+  .header-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+  .header-sub {
+    font-size: 11px;
+    color: var(--faint);
+    margin-left: 6px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: var(--faint);
+    font-family: var(--font-mono);
+  }
+
+  /* ── LAYOUT ───────────────────────────────────────── */
+  .layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* ── SIDEBAR ──────────────────────────────────────── */
+  aside {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 0.5px solid var(--border-md);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 52px;
+    height: calc(100vh - 52px);
+    overflow-y: auto;
+  }
+  .nav-section {
+    padding: 0 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.12s;
+    font-size: 13px;
+    color: var(--muted);
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-body);
+  }
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active { background: var(--bg); color: var(--text); font-weight: 500; }
+  .nav-item.active .nav-dot { background: var(--blue); }
+  .nav-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--border-md);
+    flex-shrink: 0;
+  }
+  .nav-divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 0.75rem 1.25rem;
+  }
+
+  /* ── MAIN ─────────────────────────────────────────── */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2.5rem 2.5rem 4rem;
+    max-width: 920px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── PANEL HEADER ─────────────────────────────────── */
+  .panel-header {
+    margin-bottom: 2rem;
+  }
+  .panel-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .panel-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* ── SITE CARDS ───────────────────────────────────── */
+  .site-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .site-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border-md);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: border-color 0.15s;
+  }
+  .site-card:hover { border-color: var(--border-md); }
+  .site-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .site-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .site-url {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--faint);
+    margin-top: 2px;
+  }
+  .site-badge {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-blue { background: #EBF0FA; color: var(--blue); }
+  .badge-green { background: #E1F5EE; color: #085041; }
+  .badge-orange { background: #FDF2E3; color: #7A4500; }
+  .badge-pink { background: #FBEAF0; color: #72243E; }
+  .site-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .site-signals {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .signal-pill {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 0.5px solid var(--border-md);
+  }
+
+  /* ── MATRIX TABLE ─────────────────────────────────── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 1rem;
+  }
+  .matrix-wrap {
+    background: var(--surface);
+    border: 0.5px solid var(--border-md);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  thead th {
+    background: var(--bg);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--muted);
+    border-bottom: 0.5px solid var(--border-md);
+  }
+  thead th:first-child { color: var(--text); font-weight: 600; }
+  tbody td {
+    padding: 11px 14px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  tbody td:first-child {
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #fafaf8; }
+
+  /* ── DECISION CARDS ───────────────────────────────── */
+  .decision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .decision-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border-md);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .decision-card.locked {
+    border-left: 3px solid var(--green);
+  }
+  .decision-card.blocker {
+    border-left: 3px solid var(--orange);
+  }
+  .decision-card.open {
+    border-left: 3px solid var(--border-md);
+  }
+  .decision-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+  .badge-status {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .bs-locked { background: #E1F5EE; color: #085041; }
+  .bs-blocker { background: #FDF2E3; color: #7A4500; }
+  .bs-open { background: var(--bg); color: var(--muted); border: 0.5px solid var(--border-md); }
+  .decision-body {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── SEQUENCE ─────────────────────────────────────── */
+  .sequence {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border: 0.5px solid var(--border-md);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .seq-step {
+    flex: 1;
+    padding: 16px 14px;
+    background: var(--surface);
+    border-right: 0.5px solid var(--border-md);
+    position: relative;
+  }
+  .seq-step:last-child { border-right: none; }
+  .seq-step.highlight {
+    background: var(--blue);
+  }
+  .seq-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--faint);
+    margin-bottom: 5px;
+  }
+  .seq-step.highlight .seq-num { color: rgba(255,255,255,0.6); }
+  .seq-title {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+  .seq-step.highlight .seq-title { color: #fff; }
+  .seq-body {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .seq-step.highlight .seq-body { color: rgba(255,255,255,0.75); }
+
+  /* ── TWO COL ──────────────────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+  .col-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border-md);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .col-card-title {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .signal-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 9px;
+    align-items: flex-start;
+  }
+  .signal-bullet {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .bullet-go { background: var(--green); }
+  .bullet-wait { background: var(--red); }
+  .signal-text {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── COPY BLOCKS ──────────────────────────────────── */
+  .copy-block {
+    background: var(--surface);
+    border: 0.5px solid var(--border-md);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--border-md);
+  }
+  .copy-block.syp { border-left-color: #21449e; }
+  .copy-block.kyu { border-left-color: #1D9E75; }
+  .copy-block.neurons { border-left-color: #f08000; }
+  .copy-block.red { border-left-color: #D85A30; }
+  .copy-source {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .copy-text {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+  .copy-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+    padding-top: 8px;
+    border-top: 0.5px solid var(--border);
+  }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  .panel-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 11px;
+    color: var(--faint);
+    font-family: var(--font-mono);
+  }
+
+  /* ── SCROLLBAR ────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 2px; }
+
+  @media print {
+    aside { display: none; }
+    main { max-width: 100%; padding: 1rem; }
+    .panel { display: block !important; page-break-before: always; }
+    .panel:first-of-type { page-break-before: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <div class="logo-dot"></div>
+    <span class="header-title">FUTURIALS® <span class="header-sub">/ Mesa de Trabajo — 4 Referentes</span></span>
+  </div>
+  <div class="header-meta">S9 en curso · Mayo 2026</div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="nav-section">
+      <div class="nav-label">Análisis</div>
+      <button class="nav-item active" onclick="show('overview')">
+        <span class="nav-dot"></span> Los 4 referentes
+      </button>
+      <button class="nav-item" onclick="show('matrix')">
+        <span class="nav-dot"></span> Matriz comparativa
+      </button>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-section">
+      <div class="nav-label">Decisiones</div>
+      <button class="nav-item" onclick="show('estetica')">
+        <span class="nav-dot"></span> Estéticas
+      </button>
+      <button class="nav-item" onclick="show('contenido')">
+        <span class="nav-dot"></span> Contenido
+      </button>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-section">
+      <div class="nav-label">Copy</div>
+      <button class="nav-item" onclick="show('aprobado')">
+        <span class="nav-dot"></span> Copy aprobado
+      </button>
+      <button class="nav-item" onclick="show('copy')">
+        <span class="nav-dot"></span> Copy referentes
+      </button>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-section">
+      <div class="nav-label">Método</div>
+      <button class="nav-item" onclick="show('secuencia')">
+        <span class="nav-dot"></span> Romper el círculo
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- ── OVERVIEW ── -->
+    <div id="panel-overview" class="panel active">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Corpus · 4 sitios seleccionados</div>
+        <h1 class="panel-title">Los referentes</h1>
+        <p class="panel-desc">Lectura rápida de cada sitio: qué son, qué aportan a Futurials, y cuáles son sus señales más emulables.</p>
+      </div>
+
+      <div class="section-title">Perfil por sitio</div>
+      <div class="site-grid">
+        <div class="site-card">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">SYPartners</div>
+              <div class="site-url">sypartners.com</div>
+            </div>
+            <span class="site-badge badge-blue">Gemelo conceptual</span>
+          </div>
+          <div class="site-desc">Consultora boutique de transformación. 30 años de trayectoria. Clientes: IBM, Starbucks, Pfizer, JetBlue. CTA único "Let's talk" sin formulario ni agenda. Hero con texto animado palabra por palabra. Voz institucional, sin CEO en primer plano. Parte del holding kyu.</div>
+          <div class="site-signals">
+            <span class="signal-pill">CTA único</span>
+            <span class="signal-pill">Hero animado</span>
+            <span class="signal-pill">Sin servicios en hero</span>
+            <span class="signal-pill">Editorial fotográfico</span>
+            <span class="signal-pill">Webflow</span>
+          </div>
+        </div>
+        <div class="site-card">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">kyu Collective</div>
+              <div class="site-url">kyu.com</div>
+            </div>
+            <span class="site-badge badge-green">Referente de postura</span>
+          </div>
+          <div class="site-desc">Holding de SYPartners e IDEO. Sitio-manifiesto: mínimo copy de venta, máxima postura. Capabilities descriptas en una sola frase de postura. Tipografía como imagen. Sin CTA agresivo. Filosofía japonesa sei-katsu-sha (la persona como individuo completo, no como consumidor).</div>
+          <div class="site-signals">
+            <span class="signal-pill">Manifiesto sin venta</span>
+            <span class="signal-pill">Tipografía dominante</span>
+            <span class="signal-pill">Capabilities en 1 frase</span>
+            <span class="signal-pill">WordPress custom</span>
+          </div>
+        </div>
+        <div class="site-card">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">Neurons Lab</div>
+              <div class="site-url">neurons-lab.com</div>
+            </div>
+            <span class="site-badge badge-orange">Referente de estructura</span>
+          </div>
+          <div class="site-desc">AI consultancy London/Singapore. AWS Advanced Partner. Tope de gama en presentación técnica. Hero con progress bar animada. Founders con foto, título y LinkedIn. Casos por industria. Métricas concretas (100+ clientes, 500+ ingenieros). Más explícito que Futurials — no copiar el qué, sí el cómo.</div>
+          <div class="site-signals">
+            <span class="signal-pill">Founders visibles</span>
+            <span class="signal-pill">Métricas reales</span>
+            <span class="signal-pill">Casos por industria</span>
+            <span class="signal-pill">Hero animado</span>
+            <span class="signal-pill">WordPress</span>
+          </div>
+        </div>
+        <div class="site-card">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">ReD Associates</div>
+              <div class="site-url">redassociates.com</div>
+            </div>
+            <span class="site-badge badge-pink">Referente de voz</span>
+          </div>
+          <div class="site-desc">Estrategia desde humanidades y ciencias sociales. Fundada 2005, Copenhagen/NY/Paris. Copy de mayor densidad semántica del corpus. Testimonial real con nombre, cargo y empresa. Video series + podcast propios. No compite en tecnología — compite en perspectiva.</div>
+          <div class="site-signals">
+            <span class="signal-pill">Testimonial real</span>
+            <span class="signal-pill">Copy denso</span>
+            <span class="signal-pill">Video series propio</span>
+            <span class="signal-pill">Partner group</span>
+            <span class="signal-pill">Squarespace</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">Futurials® · Branding S8–S9 · Documento de trabajo interno · Mayo 2026</div>
+    </div>
+
+    <!-- ── MATRIX ── -->
+    <div id="panel-matrix" class="panel">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Comparativa · 6 dimensiones</div>
+        <h1 class="panel-title">Matriz comparativa</h1>
+        <p class="panel-desc">Cada dimensión analizada en los 4 sitios para identificar patrones emulables y descartables.</p>
+      </div>
+
+      <div class="matrix-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:120px;">Dimensión</th>
+              <th>SYPartners</th>
+              <th>kyu</th>
+              <th>Neurons Lab</th>
+              <th>ReD Associates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hero</td>
+              <td>Texto animado palabra por palabra. "We're a bespoke transformation consultancy." Una frase.</td>
+              <td>Frase-manifiesto larga, sin animación. Scope máximo como claim.</td>
+              <td>Progress bar animada + claim técnico. Hero más estructurado.</td>
+              <td>Dos líneas de altísima densidad. Estático, sin animación.</td>
+            </tr>
+            <tr>
+              <td>Navegación</td>
+              <td>4 items + mega-menu en "What we think"</td>
+              <td>5 items, solo texto, sin dropdowns</td>
+              <td>Services con mega-menu, resto simple</td>
+              <td>5 items, sin dropdowns, minimalista</td>
+            </tr>
+            <tr>
+              <td>Proof social</td>
+              <td>Logos de clientes tier-1 (IBM, Pfizer, Starbucks)</td>
+              <td>Portfolio de 25 empresas del grupo — escala como prueba</td>
+              <td>Métricas numéricas + logos + AWS badge</td>
+              <td>Testimonial real con nombre/cargo/empresa. Sin logos.</td>
+            </tr>
+            <tr>
+              <td>CTA</td>
+              <td>"Let's talk" — único en todo el sitio, sin formulario</td>
+              <td>Sin CTA heroico. Contacto casi invisible.</td>
+              <td>"Let's talk" — mismo modelo que SYP</td>
+              <td>Contact implícito, sin fricción ni urgencia</td>
+            </tr>
+            <tr>
+              <td>Servicios</td>
+              <td>3 áreas (Vision, Strategy, Culture) con preguntas clave de negocio</td>
+              <td>9 capabilities, cada una en una línea de postura</td>
+              <td>7 servicios con outcomes explícitos</td>
+              <td>2 pilares con sub-servicios + outcomes por cada uno</td>
+            </tr>
+            <tr>
+              <td>Founders / Equipo</td>
+              <td>Equipo colectivo sin jerarquía visible</td>
+              <td>Leadership en página separada</td>
+              <td>Founders con foto, título ejecutivo, LinkedIn</td>
+              <td>Partner group colectivo — propiedad compartida como mensaje</td>
+            </tr>
+            <tr>
+              <td>Thought leadership</td>
+              <td>Publicación "Momentum" + newsletter "Dispatches"</td>
+              <td>"Stories" editorial + kyu Pulse</td>
+              <td>Articles técnicos por industria + tendencias</td>
+              <td>Podcast propio + video series + perspectivas temáticas (AI, Climate, Work)</td>
+            </tr>
+            <tr>
+              <td>Casos / Portfolio</td>
+              <td>Implícito en clientes. Sin página de casos visible.</td>
+              <td>Stories de trabajo con clientes, por empresa de la red</td>
+              <td>Casos explícitos filtrados por industria</td>
+              <td>Sin portfolio visible — el posicionamiento suple la prueba</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-footer">Futurials® · Branding S8–S9 · Documento de trabajo interno · Mayo 2026</div>
+    </div>
+
+    <!-- ── ESTÉTICA ── -->
+    <div id="panel-estetica" class="panel">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Capa 1 · Independientes del copy</div>
+        <h1 class="panel-title">Decisiones estéticas</h1>
+        <p class="panel-desc">Estas decisiones no requieren tener el hero escrito. Son ortogonales al contenido y pueden cerrarse ahora.</p>
+      </div>
+
+      <div class="section-title">Estado de cada decisión</div>
+      <div class="decision-grid">
+        <div class="decision-card open">
+          <div class="decision-title">Paleta de color <span class="badge-status bs-open">Decidir</span></div>
+          <div class="decision-body">Logo e ISO intocables — forman parte de la marca registrada. La paleta del sitio es abierta: azul #21449e y naranja #F08000 son los colores actuales pero pueden evolucionar. Definir si el sitio extiende esa paleta, la neutraliza (blanco/negro dominante + acento), o adopta una dirección distinta.</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Tipografía de display <span class="badge-status bs-open">Decidir</span></div>
+          <div class="decision-body">SYP y kyu: una sola sans con variación de peso. ReD: serif para display (postura editorial). Neurons Lab: sans neutra técnica. Para Futurials: ¿serif de postura (señal de boutique) o sans de precisión (señal técnica)?</div>
+        </div>
+        <div class="decision-card locked">
+          <div class="decision-title">Motion philosophy <span class="badge-status bs-locked">Cerrado</span></div>
+          <div class="decision-body">Hero estático. Sin animación de texto — descartada la animación palabra por palabra de SYP (demasiado avant-garde para ICP local). Tipografía grande + whitespace generoso. Scroll con secciones que tapan secciones (tipo SYP) emulable. Lenis para smooth scroll como mejora sutil.</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Densidad visual <span class="badge-status bs-open">Decidir</span></div>
+          <div class="decision-body">SYP: alta densidad fotográfica (grilla editorial de personas reales). kyu: baja densidad, tipografía como imagen. ReD: whitespace generoso con fotos editoriales. ¿Dónde vive Futurials? La densidad define cuántas imágenes necesitamos producir.</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Fotografía vs. abstracción <span class="badge-status bs-open">Decidir</span></div>
+          <div class="decision-body">SYP: fotos de personas en trabajo colaborativo real. kyu: imágenes conceptuales/editorial. ReD: fotos de archivo minimalistas. Neurons Lab: fotos de equipo. Futurials hoy no tiene fotos de equipo. ¿Abstracción geométrica, editorial de stock, o placeholder hasta producción propia?</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Modo de scroll <span class="badge-status bs-open">Decidir</span></div>
+          <div class="decision-body">Lenis (ya en stack) habilita smooth scroll con easing. ¿Lo activamos agresivamente (cada sección como reveal) o como mejora sutil (scroll natural más fluido)? ReD es casi estático. SYP tiene parallax leve en hero.</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Navegación — estructura <span class="badge-status bs-open">Decidir</span></div>
+          <div class="decision-body">Ya decidido: sin Marketing Digital como ítem. Falta: ¿cuántos items? ¿Cómo se llama la sección de casos? ¿Hay mega-menu o nav minimalista? kyu y ReD: 5 items sin dropdown. SYP: 4 + mega-menu editorial.</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Modo oscuro / claro <span class="badge-status bs-open">Decidir</span></div>
+          <div class="decision-body">kyu y Neurons Lab: fondo oscuro para el hero, claro para el resto. SYP: fondo claro consistente. ReD: claro consistente. Para Futurials: ¿modo oscuro en hero (más cinématico, más peso) o consistencia de color claro?</div>
+        </div>
+      </div>
+
+      <div class="panel-footer">Futurials® · Branding S8–S9 · Documento de trabajo interno · Mayo 2026</div>
+    </div>
+
+    <!-- ── CONTENIDO ── -->
+    <div id="panel-contenido" class="panel">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Capa 2 · Dependencias reales</div>
+        <h1 class="panel-title">Decisiones de contenido</h1>
+        <p class="panel-desc">Algunas bloqueadas por el hero. Otras son independientes y pueden avanzar en paralelo.</p>
+      </div>
+
+      <div class="section-title">Estado de cada decisión</div>
+      <div class="decision-grid">
+        <div class="decision-card locked">
+          <div class="decision-title">Voz y persona gramatical <span class="badge-status bs-locked">Cerrado</span></div>
+          <div class="decision-body">Plural institucional. "Futurials" habla. Fundadores con peso propio en sección separada — no en hero ni en navegación principal.</div>
+        </div>
+        <div class="decision-card locked">
+          <div class="decision-title">CTA único <span class="badge-status bs-locked">Cerrado</span></div>
+          <div class="decision-body">"Una conversación." Sin formulario, sin agenda, sin gratuito. El cliente describe, Futurials evalúa y responde. Un solo CTA en todo el sitio.</div>
+        </div>
+        <div class="decision-card locked">
+          <div class="decision-title">Marketing Digital — fuera <span class="badge-status bs-locked">Cerrado</span></div>
+          <div class="decision-body">Capacidad implícita, no servicio posicionado. Fuera de navegación y hero. Sin página propia.</div>
+        </div>
+        <div class="decision-card locked">
+          <div class="decision-title">Casos — modelo de presentación <span class="badge-status bs-locked">Cerrado</span></div>
+          <div class="decision-body">Biblioteca de problemas resueltos. Anonimizados por complejidad. Titulados por pregunta de negocio o resultado. Italpren, CEDI, Contenedores Hugo disponibles. Resultados medibles pendientes de Mariano.</div>
+        </div>
+        <div class="decision-card locked">
+          <div class="decision-title">Hero + bajada <span class="badge-status bs-locked">Cerrado</span></div>
+          <div class="decision-body">Hero: "Inteligencia de negocio. Sin artificios." Bajada: "Tecnología y evolución digital." Sin la palabra "consultora" — descriptor de territorio, no clasificación. Hero estático, tipografía grande, whitespace generoso.</div>
+        </div>
+        <div class="decision-card locked">
+          <div class="decision-title">Approach <span class="badge-status bs-locked">Cerrado</span></div>
+          <div class="decision-body">"No resolvemos problemas de tecnología. Resolvemos problemas de negocio con tecnología." Redundancia de "negocio" con hero anotada — se evalúa en contexto visual real.</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Arquitectura de secciones <span class="badge-status bs-open">Post-hero</span></div>
+          <div class="decision-body">¿Cuántas secciones? ¿En qué orden? El hero define la promesa; la arquitectura la honra. Si el hero promete transformación → sigue "cómo lo hacemos". Si promete experiencia → sigue "quiénes somos".</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Tagline <span class="badge-status bs-open">Post-hero</span></div>
+          <div class="decision-body">"El silencio hablará..." pendiente de reemplazo. Decisión final post-hero — el tagline cierra el enunciado del hero, no puede escribirse sin él.</div>
+        </div>
+        <div class="decision-card open">
+          <div class="decision-title">Founders — formato de presentación <span class="badge-status bs-open">Decidir ya</span></div>
+          <div class="decision-body">Independiente del hero. Neurons Lab: foto + título + LinkedIn. ReD: partner group colectivo. SYP: equipo sin jerarquía. Para Futurials: ¿Mariano + Alejandro con foto real como señal de accountability? ¿O el colectivo primero?</div>
+        </div>
+      </div>
+
+      <div class="panel-footer">Futurials® · Branding S8–S9 · Documento de trabajo interno · Mayo 2026</div>
+    </div>
+
+    <!-- ── SECUENCIA ── -->
+    <div id="panel-secuencia" class="panel">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Método · Desbloqueo</div>
+        <h1 class="panel-title">Cómo romper el círculo</h1>
+        <p class="panel-desc">La víbora existe porque estética y contenido se tratan como un bloque serial. Son dos capas. Solo existe una dependencia real: el hero desbloquea la arquitectura de contenido, y nada más.</p>
+      </div>
+
+      <div class="section-title">Secuencia de ejecución</div>
+      <div class="sequence">
+        <div class="seq-step" style="background: var(--green); border-color: var(--green);">
+          <div class="seq-num" style="color: rgba(255,255,255,0.6);">S9 — hecho</div>
+          <div class="seq-title" style="color: #fff;">Hero + bajada + approach</div>
+          <div class="seq-body" style="color: rgba(255,255,255,0.75);">Cerrados. Motion definido (estático). Decisiones estéticas independientes pendientes.</div>
+        </div>
+        <div class="seq-step highlight">
+          <div class="seq-num">S9 — siguiente</div>
+          <div class="seq-title">Fundadores</div>
+          <div class="seq-body">Formato de presentación de Mariano + Alejandro. Foto, título, LinkedIn, o colectivo.</div>
+        </div>
+        <div class="seq-step">
+          <div class="seq-num">Post-fundadores</div>
+          <div class="seq-title">Arquitectura de contenido</div>
+          <div class="seq-body">Secciones, orden, jerarquía. El hero ya definió la promesa.</div>
+        </div>
+        <div class="seq-step">
+          <div class="seq-num">Paralelo</div>
+          <div class="seq-title">Casos + tagline</div>
+          <div class="seq-body">3 casos (post resultados Mariano). Tagline cierra después del copy completo.</div>
+        </div>
+        <div class="seq-step">
+          <div class="seq-num">Al cierre</div>
+          <div class="seq-title">Specs para el Ejecutor</div>
+          <div class="seq-body">Prompt completo a Cursor. Solo cuando copy y estética estén cerrados.</div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top: 2rem;">Qué podés decidir hoy sin el hero</div>
+      <div class="two-col">
+        <div class="col-card">
+          <div class="col-card-title" style="color: var(--green);">Decidible ahora — sin el hero</div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-go"></div>
+            <div class="signal-text">Motion: ¿texto animado por palabra (SYP) o scroll-trigger estático (ReD)?</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-go"></div>
+            <div class="signal-text">Densidad visual: ¿alta (grilla fotográfica) o baja (tipografía como imagen)?</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-go"></div>
+            <div class="signal-text">Fotografía: personas reales, abstracto geométrico, o editorial de stock</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-go"></div>
+            <div class="signal-text">Tipografía de display: serif de postura vs. sans de precisión</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-go"></div>
+            <div class="signal-text">Casos: formato cards vs. lista vs. acordeón</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-go"></div>
+            <div class="signal-text">Founders: foto real de Mariano + Alejandro o presentación colectiva</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-go"></div>
+            <div class="signal-text">Nav: cantidad de items y nombres</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-go"></div>
+            <div class="signal-text">Hero oscuro vs. sitio en modo claro consistente</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title" style="color: var(--red);">Bloqueado hasta tener el hero</div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-wait"></div>
+            <div class="signal-text">Arquitectura de secciones y orden</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-wait"></div>
+            <div class="signal-text">Tagline final (el tagline cierra el enunciado del hero)</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-wait"></div>
+            <div class="signal-text">Cantidad de palabras/líneas del hero (define el layout del fold)</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-wait"></div>
+            <div class="signal-text">Si el hero es texto puro o texto + imagen de soporte</div>
+          </div>
+          <div class="signal-item">
+            <div class="signal-bullet bullet-wait"></div>
+            <div class="signal-text">Copia de las secciones que responden al hero (Approach, Quiénes somos)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">Futurials® · Branding S8–S9 · Documento de trabajo interno · Mayo 2026</div>
+    </div>
+
+    <!-- ── COPY APROBADO ── -->
+    <div id="panel-aprobado" class="panel">
+      <div class="panel-header">
+        <div class="panel-eyebrow">S9 · Piezas cerradas</div>
+        <h1 class="panel-title">Copy aprobado</h1>
+        <p class="panel-desc">Las piezas de copy cerradas en esta sesión. Documento vivo — se actualiza a medida que se aprueban nuevas secciones.</p>
+      </div>
+
+      <div class="section-title">Hero</div>
+      <div style="background: var(--surface); border: 0.5px solid var(--border-md); border-radius: 10px; padding: 2.5rem 2rem; margin-bottom: 12px; text-align: center;">
+        <div style="font-family: var(--font-display); font-size: 28px; color: var(--text); margin-bottom: 8px;">Inteligencia de negocio. Sin artificios.</div>
+        <div style="font-size: 14px; color: var(--muted); font-style: italic;">Tecnología y evolución digital.</div>
+      </div>
+      <div style="font-size: 12px; color: var(--faint); margin-bottom: 2.5rem; line-height: 1.6;">
+        Hero estático, tipografía grande, whitespace generoso. Sin animación de texto. Bajada sin la palabra "consultora" — descriptor de territorio, no clasificación. El lector infiere la categoría del contexto.
+      </div>
+
+      <div class="section-title">Approach</div>
+      <div style="background: var(--surface); border: 0.5px solid var(--border-md); border-left: 3px solid var(--blue); border-radius: 10px; padding: 1.5rem 1.5rem; margin-bottom: 12px;">
+        <div style="font-family: var(--font-display); font-size: 18px; color: var(--text); line-height: 1.6;">No resolvemos problemas de tecnología.<br>Resolvemos problemas de negocio con tecnología.</div>
+      </div>
+      <div style="font-size: 12px; color: var(--faint); margin-bottom: 2.5rem; line-height: 1.6;">
+        Estructura espejo: mismas palabras reordenadas. El contraste se construye con la repetición de "tecnología" (deliberada). Redundancia de "negocio" con hero anotada como posible ajuste — se evalúa en contexto visual con scroll entre ambas piezas.
+      </div>
+
+      <div class="section-title">Frases reservadas</div>
+      <div style="background: var(--surface); border: 0.5px solid var(--border-md); border-left: 3px solid var(--orange); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 10px;">
+        <div style="font-size: 13px; color: var(--text); font-weight: 500; margin-bottom: 4px;">Para sección approach o qué hacemos:</div>
+        <div style="font-family: var(--font-display); font-size: 15px; color: var(--text); font-style: italic;">"No necesitamos que nos expliquen tu negocio."</div>
+      </div>
+      <div style="background: var(--surface); border: 0.5px solid var(--border-md); border-left: 3px solid var(--orange); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 10px;">
+        <div style="font-size: 13px; color: var(--text); font-weight: 500; margin-bottom: 4px;">Eslogan interno (no va al sitio):</div>
+        <div style="font-family: var(--font-display); font-size: 15px; color: var(--text); font-style: italic;">"Si lo viste en la tele, no es el consultor que necesitás."</div>
+      </div>
+
+      <div class="section-title" style="margin-top: 2.5rem;">Pendientes en secuencia</div>
+      <div style="font-size: 13px; color: var(--muted); line-height: 1.8;">
+        Fundadores (siguiente) — Arquitectura de secciones — 3 casos — Tagline — Copy completo — Specs Ejecutor — Build Astro
+      </div>
+
+      <div class="panel-footer">Futurials® · Branding S9 · Documento de trabajo interno · Mayo 2026</div>
+    </div>
+
+    <!-- ── COPY REFERENTES ── -->
+    <div id="panel-copy" class="panel">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Corpus · Piezas extraídas</div>
+        <h1 class="panel-title">Copy de referencia</h1>
+        <p class="panel-desc">Texto real extraído de los 4 sitios. No para copiar — para calibrar el nivel de densidad semántica al que apunta Futurials y entender la estructura de los enunciados.</p>
+      </div>
+
+      <div class="section-title">SYPartners</div>
+      <div class="copy-block syp">
+        <div class="copy-source">SYPartners · Hero</div>
+        <div class="copy-text">"We're a bespoke transformation consultancy."</div>
+        <div class="copy-note">Una sola frase. "Bespoke" hace el trabajo de posicionamiento boutique sin explicarlo. Sin servicios, sin adjjetivos adicionales.</div>
+      </div>
+      <div class="copy-block syp">
+        <div class="copy-source">SYPartners · Approach</div>
+        <div class="copy-text">"We're consultants that don't act as consultants. Because there's never been a presentation or spreadsheet powerful enough to change an organization in a meaningful way."</div>
+        <div class="copy-note">Postura explícita contra el oficio propio. La autocontradicción como diferenciador. Alta densidad. "Focused on possibility, not precedent" es otra pieza de este mismo tono.</div>
+      </div>
+      <div class="copy-block syp">
+        <div class="copy-source">SYPartners · What we do — preguntas clave de negocio</div>
+        <div class="copy-text">"How do you strike the right balance of aspiration and realism, given our ever-changing world? In what ways could storytelling help enlist teams in pursuing a vision?"</div>
+        <div class="copy-note">Las preguntas como formato de servicio — no listas de entregables sino interrogantes que el cliente reconoce como propios. Emulable directamente en la sección de servicios de Futurials.</div>
+      </div>
+
+      <div class="section-title" style="margin-top: 2rem;">kyu Collective</div>
+      <div class="copy-block kyu">
+        <div class="copy-source">kyu · Hero</div>
+        <div class="copy-text">"A global creative collective designed to propel the economy and society forward."</div>
+        <div class="copy-note">Ambición máxima. Sin modestia, sin servicios, sin cómo. El scope declarado es el claim de diferenciación. Ninguna consultora dice algo así — y kyu puede decirlo porque tiene el historial.</div>
+      </div>
+      <div class="copy-block kyu">
+        <div class="copy-source">kyu · Capabilities — Strategy &amp; Consulting</div>
+        <div class="copy-text">"Helping leaders and companies ask the right questions, then building roadmaps to answer them. Strategy that moves from boardroom vision to market reality; operational design that sticks."</div>
+        <div class="copy-note">Estructura perfectamente emulable: oración 1 = el problema que resuelven. Oración 2 = el diferencial en la ejecución. Dos oraciones. Sin bullets.</div>
+      </div>
+
+      <div class="section-title" style="margin-top: 2rem;">Neurons Lab</div>
+      <div class="copy-block neurons">
+        <div class="copy-source">Neurons Lab · Hero</div>
+        <div class="copy-text">"Your Path to Agentic AI Starts Here. Neurons Lab is a leading AI consultancy that delivers transformation services to guide organizations into the new era of AI."</div>
+        <div class="copy-note">Más explícito que lo que busca Futurials. Pero el modelo de "claim corto + oración de apoyo" es sólido y emulable. Los números de apoyo (100+ clientes, 6+ años) son lo más valioso de su approach.</div>
+      </div>
+      <div class="copy-block neurons">
+        <div class="copy-source">Neurons Lab · About — diferenciadores</div>
+        <div class="copy-text">"We're solely focused on empowering organizations to thrive with AI. Since 2019, we have partnered with over 100 clients, including Fortune 500 companies."</div>
+        <div class="copy-note">La especificidad de "AI-exclusive company" como postura — solo hacemos esto. Para Futurials la equivalencia sería la especialización en transformación con IA para empresas con historia.</div>
+      </div>
+
+      <div class="section-title" style="margin-top: 2rem;">ReD Associates</div>
+      <div class="copy-block red">
+        <div class="copy-source">ReD · Hero — estructura perfecta</div>
+        <div class="copy-text">"We advise leaders on Growth Strategy &amp; Organisational Change — by applying the humanities and social sciences to business-critical decisions."</div>
+        <div class="copy-note">La estructura es la más emulable del corpus: QUÉ + PARA QUIÉN + CÓMO. Todo en una línea. El "cómo" es el diferenciador — y es un diferenciador de método, no de tecnología.</div>
+      </div>
+      <div class="copy-block red">
+        <div class="copy-source">ReD · Testimonial — nivel máximo de prueba social</div>
+        <div class="copy-text">"ReD is unique, not comparable to any other management consulting company." — Cees de Jong, Chairman, Novonesis</div>
+        <div class="copy-note">Nombre real + cargo real + empresa real. Esto vale diez veces más que cualquier estadística o logo. Futurials debería apuntar a conseguir una pieza así de uno de sus clientes actuales.</div>
+      </div>
+      <div class="copy-block red">
+        <div class="copy-source">ReD · About — quiénes somos</div>
+        <div class="copy-text">"We are a community of people dedicated to understanding the human experience and helping companies solve their most challenging questions."</div>
+        <div class="copy-note">Sin mencionar tecnología. Sin mencionar AI. El foco es el problema humano del cliente. Para Futurials: la analogía directa es "entendemos la problemática interna de las organizaciones, no solo la tecnología".</div>
+      </div>
+
+      <div class="panel-footer">Futurials® · Branding S8–S9 · Documento de trabajo interno · Mayo 2026</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+
+</body>
+</html>
